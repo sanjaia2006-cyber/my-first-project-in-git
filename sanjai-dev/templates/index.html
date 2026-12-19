@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selavu - Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <h1>Selavu</h1>
+    <p>Track where your money goes.</p>
+  </header>
+
+  <main class="layout">
+    <section class="summary" aria-labelledby="total-label">
+      <p id="total-label" class="label">Total spent</p>
+      <p id="total" class="total">₹0</p>
+      <ul id="breakdown" class="breakdown"></ul>
+    </section>
+
+    <section class="add" aria-labelledby="add-title">
+      <h2 id="add-title">Add an expense</h2>
+      <form id="expense-form" novalidate>
+        <label>What was it for?
+          <input type="text" id="title" maxlength="60" placeholder="Lunch, bus pass, notebook" required>
+        </label>
+        <div class="row">
+          <label>Amount (₹)
+            <input type="number" id="amount" min="0.01" step="0.01" inputmode="decimal" placeholder="150" required>
+          </label>
+          <label>Date
+            <input type="date" id="date" value="{{ today }}" required>
+          </label>
+        </div>
+        <label>Category
+          <select id="category">
+            {% for c in categories %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+          </select>
+        </label>
+        <p id="error" class="error" role="alert"></p>
+        <button type="submit">Add expense</button>
+      </form>
+    </section>
+
+    <section class="history" aria-labelledby="history-title">
+      <h2 id="history-title">History</h2>
+      <p id="empty" class="empty" hidden>No expenses yet. Add your first one on the left.</p>
+      <ul id="list" class="list"></ul>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
